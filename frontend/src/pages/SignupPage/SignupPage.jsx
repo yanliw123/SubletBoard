@@ -48,6 +48,7 @@ function SignupPage() {
         )}
         <label htmlFor="signup-name">
           Name
+          <span className="hint">Shown to students who see your listings.</span>
           <input
             id="signup-name"
             type="text"
