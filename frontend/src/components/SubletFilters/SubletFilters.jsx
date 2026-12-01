@@ -84,6 +84,10 @@ function SubletFilters({ initialValues, onApply }) {
             <span className="filters-selected"> {selectedCount} selected</span>
           )}
         </legend>
+        <p className="filters-hint">
+          New to Boston? Fenway, Mission Hill, Longwood and Roxbury are closest
+          to campus.
+        </p>
         <div className="filters-chips">
           {NEIGHBORHOODS.map((name) => (
             <button

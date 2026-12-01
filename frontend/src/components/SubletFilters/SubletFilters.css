@@ -48,6 +48,14 @@
   font-weight: 500;
 }
 
+.filters-hint {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
 .filters-chips {
   display: flex;
   flex-wrap: wrap;

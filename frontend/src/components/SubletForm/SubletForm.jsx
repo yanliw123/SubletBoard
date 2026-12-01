@@ -104,6 +104,10 @@ function SubletForm({ initialValues, onSubmit, submitLabel }) {
         </p>
       )}
 
+      <p className="hint sublet-form-wide">
+        All fields are required unless marked optional.
+      </p>
+
       <label htmlFor="sublet-title" className="sublet-form-wide">
         Title
         <span className="hint">For example: Sunny room in Fenway, Jan–Jun</span>
