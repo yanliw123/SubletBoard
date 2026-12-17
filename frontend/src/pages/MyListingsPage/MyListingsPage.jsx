@@ -17,6 +17,7 @@ function MyListingsPage() {
   });
   const [busyId, setBusyId] = useState(null);
   const [actionError, setActionError] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   useEffect(() => {
     let ignore = false;
@@ -74,6 +75,8 @@ function MyListingsPage() {
 
   const { loaded, items, error } = result;
   const rentedCount = items.filter((s) => s.status === "rented").length;
+  const availableCount = items.filter((s) => s.status === "available").length;
+  const filteredItems = items.filter((s) => statusFilter === "all" || s.status === statusFilter);
 
   return (
     <section className="my-listings-page">
@@ -91,6 +94,29 @@ function MyListingsPage() {
           Post a sublet
         </Link>
       </header>
+
+      {loaded && !error && items.length > 0 && (
+        <div className="my-listings-filters" role="group"
+          aria-label="Filter listings by status">
+          {[
+            { value: "all", label: `All (${items.length})` },
+            { value: "available", label: `Available (${availableCount})` },
+            { value: "rented", label: `Rented (${rentedCount})` },
+          ].map((filter) => (
+            <button
+              key={filter.value}
+              type="button"
+              className={`listing-filter-button ${
+                statusFilter === filter.value ? "active" : ""
+              }`}
+              aria-pressed={statusFilter === filter.value}
+              onClick={() => setStatusFilter(filter.value)}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {!loaded && (
         <div className="my-listings-grid">
@@ -123,8 +149,23 @@ function MyListingsPage() {
         </div>
       )}
 
+      {loaded && !error && items.length > 0 &&
+        filteredItems.length === 0 && (
+          <div className="my-listings-empty">
+            <h2>No {statusFilter} listings</h2>
+            <p>Try selecting a different status filter.</p>
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => setStatusFilter("all")}
+            >
+              View all listings
+            </button>
+          </div>
+      )}
+
       <div className="my-listings-grid">
-        {items.map((sublet) => (
+        {filteredItems.map((sublet) => (
           <SubletCard key={sublet._id} sublet={sublet}>
             <button
               type="button"
